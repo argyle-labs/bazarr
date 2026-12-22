@@ -24,7 +24,7 @@ path = "src/main.rs"
 # client), so this plugin carries only the `ServiceBackend` — deploy/backup/
 # restore of the Bazarr instance itself. No typed API client, no tool surface.
 [dependencies]
-plugin-toolkit = { version = ">=0.2.8", registry = "gitea", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
+plugin-toolkit = { version = "0.2.9-rc.7", registry = "gitea", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
 
 [lints.clippy]
 let_underscore_must_use = "deny"

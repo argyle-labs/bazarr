@@ -8,5 +8,5 @@ fn main() -> plugin_toolkit::anyhow::Result<()> {
     Plugin::named("bazarr")
         .version(env!("CARGO_PKG_VERSION"))
         .service(bazarr::BazarrServiceBackend::new("bazarr"))
-        .serve()
+        .serve(&plugin_toolkit::tool_registry::INVENTORY_DISPATCHER)
 }
