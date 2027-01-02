@@ -1,8 +1,3 @@
-//! Bazarr's `ServiceBackend` — deploy/backup/restore of the Bazarr instance
-//! itself. Bazarr is not Servarr-shaped (its own API, not the shared *arr
-//! `X-Api-Key` client), so this plugin carries no typed API client and no
-//! `#[orca_tool]` surface — service-backend only.
-
 use plugin_toolkit::service::{Runtime, ServiceBackend, ServiceCapability};
 
 #[derive(Debug, Clone)]
@@ -39,8 +34,6 @@ impl ServiceBackend for BazarrServiceBackend {
         6767
     }
 
-    /// `/config` is the only persistent state; `/data/media` is a bulk/
-    /// operational mount excluded from backup.
     fn data_paths(&self) -> Vec<String> {
         vec!["/config".to_string()]
     }
